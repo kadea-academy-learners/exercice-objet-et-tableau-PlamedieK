@@ -1,0 +1,70 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: create user
+      id: create-user
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: create user
+        setup-command: npm install
+        command: npm run test tests/create-user.test.js
+        timeout: 10
+        max-score: 1
+    - name: array-average
+      id: array-average
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: array-average
+        setup-command: npm install
+        command: npm run test tests/array-average.test.js
+        timeout: 10
+        max-score: 1
+    - name: user management
+      id: user-management
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: user management
+        setup-command: npm install
+        command: npm run test tests/user-management.test.js
+        timeout: 10
+        max-score: 1
+    - name: show student bulletin
+      id: show-student-bulletin
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: show student bulletin
+        setup-command: npm install
+        command: npm run test tests/show-student-bulletin.test.js
+        timeout: 10
+        max-score: 1
+    - name: system auth
+      id: system-auth
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: system auth
+        setup-command: npm install
+        command: npm run test tests/authentification-system.test.js
+        timeout: 10
+        max-score: 1
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        CREATE-USER_RESULTS: "${{steps.create-user.outputs.result}}"
+        ARRAY-AVERAGE_RESULTS: "${{steps.array-average.outputs.result}}"
+        USER-MANAGEMENT_RESULTS: "${{steps.user-management.outputs.result}}"
+        SHOW-STUDENT-BULLETIN_RESULTS: "${{steps.show-student-bulletin.outputs.result}}"
+        SYSTEM-AUTH_RESULTS: "${{steps.system-auth.outputs.result}}"
+      with:
+        runners: create-user,array-average,user-management,show-student-bulletin,system-auth
