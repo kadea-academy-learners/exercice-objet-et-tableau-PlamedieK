@@ -14,3 +14,47 @@
 //     - Moyenne >= 10 : "Passable"
 //     - Moyenne < 10  : "À revoir"
 // Dans le cas où l'élève n'a pas de notes, la moyenne doit être considérée comme 0 et le commentaire "À revoir".
+const eleves = [
+  { nom: "Alice", notes: [10, 12, 14] },
+  { nom: "Bob", notes: [8, 9, 7] },
+  { nom: "Plamedie", notes: [15, 16, 17] },
+  { nom: "SansNote", notes: [] }
+];
+
+function showStudentBulletin(eleves) {
+  // On crée un nouveau tableau de bulletins
+  return eleves.map(eleves => {
+    // Si l'élève n'a pas de notes
+    if (eleves.notes.length === 0) {
+      return {
+        nom: eleves.nom,
+        moyenne: 0,
+        commentaire: "À revoir"
+      };
+    }
+
+    // Calcul de la moyenne
+    let total = 0;
+    for (let i = 0; i < eleves.notes.length; i++) {
+      total += eleves.notes[i];
+    }
+    const moyenne = (total / eleves.notes.length).toFixed(2); // arrondi à 2 décimales
+
+    // Détermination du commentaire
+    let commentaire = "";
+    if (moyenne >= 16) commentaire = "Excellent";
+    else if (moyenne >= 14) commentaire = "Très Bien";
+    else if (moyenne >= 12) commentaire = "Bien";
+    else if (moyenne >= 10) commentaire = "Passable";
+    else commentaire = "À revoir";
+
+    // Retourne un objet pour cet élève
+    return {
+      nom: eleves.nom,
+      moyenne: moyenne,
+      commentaire: commentaire
+    };
+  });
+}
+
+console.log(showStudentBulletin(eleves));

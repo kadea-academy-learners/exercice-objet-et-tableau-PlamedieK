@@ -17,3 +17,57 @@
 //    - Si l'utilisateur n'existe pas ou si le mot de passe est incorrect, retourne un message d'erreur.
 //    - Si l'utilisateur est bloqué (`estBloque` à true), retourne un message d'erreur spécifique.
 //    - Sinon, met à jour `estConnecte` à true pour cet utilisateur et retourne l'objet utilisateur connecté.
+// 1️⃣ Création de la base de données (tableau d'utilisateurs)
+const baseDeDonnees = [];
+
+// 2️⃣ Fonction d'inscription (signUp)
+function signUp(nom, email, password, confirmPassword) {
+  const utilisateurExistant = baseDeDonnees.find(
+    (user) => user.email === email
+  );
+  if (utilisateurExistant) {
+    return "Erreur : cet email est déjà utilisé.";
+  }
+
+  if (password !== confirmPassword) {
+    return "Erreur : les mots de passe ne correspondent pas.";
+  }
+
+  const nouvelUtilisateur = {
+    id: baseDeDonnees.length + 1, // identifiant unique auto-incrémenté
+    nom: nom,
+    email: email,
+    password: password,
+    estConnecte: false,
+    estBloque: false,
+  };
+
+  baseDeDonnees.push(nouvelUtilisateur);
+
+  return nouvelUtilisateur;
+}
+
+function login(email, password) {
+  const utilisateur = baseDeDonnees.find((user) => user.email === email);
+
+  if (!utilisateur) {
+    return "Erreur : cet utilisateur n'existe pas.";
+  }
+
+  if (utilisateur.password !== password) {
+    return "Erreur : mot de passe incorrect.";
+  }
+
+  if (utilisateur.estBloque) {
+    return "Erreur : cet utilisateur est bloqué.";
+  }
+
+  utilisateur.estConnecte = true;
+
+  return utilisateur;
+}
+
+console.log(signUp("Plamedie", "plamedie@gmail.com", "1234", "1234"));
+console.log(signUp("Alice", "alice@gmail.com", "abcd", "abcd"));
+console.log(login("plamedie@gmail.com", "1234")); 
+console.log(login("alice@gmail.com", "xyz"));
