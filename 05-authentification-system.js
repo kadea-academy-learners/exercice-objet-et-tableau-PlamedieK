@@ -18,56 +18,86 @@
 //    - Si l'utilisateur est bloqué (`estBloque` à true), retourne un message d'erreur spécifique.
 //    - Sinon, met à jour `estConnecte` à true pour cet utilisateur et retourne l'objet utilisateur connecté.
 // 1️⃣ Création de la base de données (tableau d'utilisateurs)
+// 1️⃣ Création de la base de données (tableau d'utilisateurs)
+
 const baseDeDonnees = [];
 
-// 2️⃣ Fonction d'inscription (signUp)
 function signUp(nom, email, password, confirmPassword) {
-  const utilisateurExistant = baseDeDonnees.find(
-    (user) => user.email === email
-  );
-  if (utilisateurExistant) {
-    return "Erreur : cet email est déjà utilisé.";
+  const userExist = baseDeDonnees.find(user => user.email === email);
+  if(userExist){
+    return "Erreur: cet email existe déjà";
   }
-
-  if (password !== confirmPassword) {
-    return "Erreur : les mots de passe ne correspondent pas.";
+  if(password !== confirmPassword){
+    return "Erreur: les mots de passe ne correspondent pas";
   }
+  const createNewUser = {
+     id: baseDeDonnees.length + 1,
+      nom: nom,
+      email: email,
+      password: password,
+      estConnecte: false,
+      estBloque: false,
+    };
 
-  const nouvelUtilisateur = {
-    id: baseDeDonnees.length + 1, // identifiant unique auto-incrémenté
-    nom: nom,
-    email: email,
-    password: password,
-    estConnecte: false,
-    estBloque: false,
-  };
+    baseDeDonnees.push(createNewUser);
 
-  baseDeDonnees.push(nouvelUtilisateur);
-
-  return nouvelUtilisateur;
+    return createNewUser;
 }
 
-function login(email, password) {
-  const utilisateur = baseDeDonnees.find((user) => user.email === email);
+function login(email, password){
+  const loginUser = baseDeDonnees.find(user => user.email === email);
 
-  if (!utilisateur) {
-    return "Erreur : cet utilisateur n'existe pas.";
+  if (!loginUser){
+    return "Erreur: utilisateur non trouvé";
   }
 
-  if (utilisateur.password !== password) {
-    return "Erreur : mot de passe incorrect.";
+  if(loginUser.estBloque)
+    {
+    return "Erreur: utilisateur bloqué";
+  }
+  if (loginUser.password !== password) {
+     return "Erreur: mot de passe incorrect";
   }
 
-  if (utilisateur.estBloque) {
-    return "Erreur : cet utilisateur est bloqué.";
-  }
-
-  utilisateur.estConnecte = true;
-
-  return utilisateur;
+  loginUser.estConnecte = true;
+  return loginUser;
+  
 }
 
-console.log(signUp("Plamedie", "plamedie@gmail.com", "1234", "1234"));
-console.log(signUp("Alice", "alice@gmail.com", "abcd", "abcd"));
-console.log(login("plamedie@gmail.com", "1234")); 
-console.log(login("alice@gmail.com", "xyz"));
+function logout(email){
+  const loginUser = baseDeDonnees.find(user=>user.email === email);
+  if(!loginUser){
+    return "Erreur: utilisateur non trouvé";
+  }
+
+  if(!loginUser.estConnecte){
+    return "Erreur: l'utilisateur n'est pas connecté";
+  }
+  loginUser.estConnecte = false;
+  return `${loginUser.nom} s'est déconnecté avec succès`;
+}
+
+function blockUser(email){
+  const loginUser = baseDeDonnees.find(user => user.email === email);
+  if(!loginUser) {
+     return "Erreur: utilisateur non trouvé";
+  }
+
+  loginUser.estBloque = true;
+  loginUser.estConnecte = false;
+
+    return `${loginUser.nom} a été bloqué`;
+}
+
+console.log(signUp("Alice", "alice@email.com", "mdp123", "mdp123"));
+console.log(signUp("Bob", "bob@email.com", "autre", "autre"));
+console.log(signUp("Charlie", "charlie@email.com", "secret", "secret"));
+console.log(login("charlie@email.com", " 1234"));
+console.log(blockUser("bob@email.com"));
+console.log(login("bob@email.com","abcd"));
+console.log(logout("alice@email.com"));
+
+
+module.exports = {
+  baseDeDonnees, signUp, login, logout, blockUser,
+};

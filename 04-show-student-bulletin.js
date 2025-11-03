@@ -15,49 +15,40 @@
 //     - Moyenne < 10  : "À revoir"
 // Dans le cas où l'élève n'a pas de notes, la moyenne doit être considérée comme 0 et le commentaire "À revoir".
 
-function showStudentBulletin(eleves) {
-  // On crée un nouveau tableau de bulletins
+function showStudentBulletin (eleves) {
   return eleves.map(eleve => {
-    // Si l'élève n'a pas de notes
-    if (eleve.notes || eleves.notes.length === 0) {
+    if (!eleve.notes || eleve.notes.length === 0){
       return {
-        nom: eleve.nom,
-        moyenne: 0,
-        commentaire: "À revoir"
+        nom : eleve.nom,
+        moyenne : 0,
+        commentaire : "À revoir"
       };
     }
+    const total = eleve.notes.reduce((sum, note) => sum + note, 0);
+    const moyenne = +(total/eleve.notes.length).toFixed(2);
 
-    // Calcul de la moyenne
-    const total = +eleve.notes.reduce((sum, note) => sum + note, 0);
-    const moyenne = (total / eleves.notes.length).toFixed(2); // arrondi à 2 décimales
-
-    // Détermination du commentaire
     let commentaire = "";
     if (moyenne >= 16) commentaire = "Excellent";
-    else if (moyenne >= 14) commentaire = "Très Bien";
+    else if(moyenne >= 14) commentaire = "Très Bien";
     else if (moyenne >= 12) commentaire = "Bien";
     else if (moyenne >= 10) commentaire = "Passable";
     else commentaire = "À revoir";
-
-    // Retourne un objet pour cet élève
     return {
-      nom: eleves.nom,
-      moyenne: moyenne,
-      commentaire: commentaire
+      nom : eleve.nom,
+      moyenne : moyenne,
+      commentaire : commentaire
     };
   });
 }
 
 const eleves = [
-  { nom: "Alice", notes: [10, 12, 14] },
-  { nom: "Bob", notes: [8, 9, 7] },
-  { nom: "Plamedie", notes: [15, 16, 17] },
-  { nom: "SansNote", notes: [] }
+  { nom: "Alice", notes: [15, 18, 16] }, 
+      { nom: "Bob", notes: [10, 9, 11] }, 
+      { nom: "Charlie", notes: [] }, 
+      { nom: "Diane", notes: [12, 13, 12] }, 
 ];
 
-
 console.log(showStudentBulletin(eleves));
-
 module.exports = {
-  showStudentBulletin ,
+  showStudentBulletin,
 };
