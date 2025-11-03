@@ -5,14 +5,20 @@
 
 const notes = [12, 8, 15, 9, 10];
 function averageNote (notes) {
-    let somme = 0;
-    
-    for (i=0; i < notes.length; i++){
-        somme = somme + notes[i];
-    }
-    const moyenne = somme / notes.length;
+   const total = notes.reduce((sum, note) => sum + note, 0);
 
-    moyenne >= 10 ? console.log("Réussi") : console.log("Echec");
+   const  moyenne = total / notes.length;
+
+   if (moyenne >= 10) {
+     return "Réussi";
+   }
+   else {
+    return "Échoué";
+   }
 }
 
-averageNote(notes);
+console.log(averageNote(notes));
+
+module.exports = {
+    averageNote,
+};

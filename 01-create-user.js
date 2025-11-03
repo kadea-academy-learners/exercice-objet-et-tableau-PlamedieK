@@ -11,12 +11,11 @@ La fonction doit retourner un objet contenant ces trois propriétés :
     - age (number)
     - estConnecte (boolean)
 */
-function createUser (nom,age,estConnecte) {
-    return {
-        nom ,
-        age,
-        estConnecte
-    }
+function createUser (nom, age, estConnecté) {
+    return { nom, age, estConnecté };
 } 
-const user1 = createUser("Plamedie", 2025, true);
-console.log(user1);
+console.log(createUser("Plamedie", 2025, true));
+
+module.exports = {
+    createUser,
+};

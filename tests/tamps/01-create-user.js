@@ -12,15 +12,14 @@
       - age (number)
       - estConnecte (boolean)
   */
-  function createUser (nom,age,estConnecte) {
-      return {
-          nom : "Alice",
-          age : 25,
-          estConnecte : true
-      }
+  function createUser (nom, age, estConnecté) {
+      return { nom, age, estConnecté };
   } 
+  console.log(createUser("Plamedie", 2025, true));
   
-  let utilisateur1 = createUser("Kadea", 28, true);
+  module.exports = {
+      createUser,
+  };
   
 
  module.exports = {
